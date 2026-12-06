@@ -15,8 +15,8 @@ const urls = { de: `${site}/`, en: `${site}/en/` };
 const canonical = path ? `${site}${path}` : urls[lang];
 const other = lang === 'de' ? 'en' : 'de';
 const texts = {
-  de: { skip: 'Zum Inhalt springen', nav: 'Sprache und Darstellung', theme: 'Darstellung wechseln', switchLabel: 'English version', switchText: 'EN', locale: 'de_AT', altLocale: 'en_US' },
-  en: { skip: 'Skip to content', nav: 'Language and appearance', theme: 'Toggle appearance', switchLabel: 'Deutsche Version', switchText: 'DE', locale: 'en_US', altLocale: 'de_AT' },
+  de: { skip: 'Zum Inhalt springen', nav: 'Sprache und Darstellung', theme: 'Darstellung wechseln', recipes: 'Rezepte', recipesNote: ' (auf Englisch)', switchLabel: 'English version', switchText: 'EN', locale: 'de_AT', altLocale: 'en_US' },
+  en: { skip: 'Skip to content', nav: 'Language and appearance', theme: 'Toggle appearance', recipes: 'Recipes', recipesNote: '', switchLabel: 'Deutsche Version', switchText: 'DE', locale: 'en_US', altLocale: 'de_AT' },
 };
 const t = texts[lang];
 ---
@@ -62,7 +62,7 @@ const t = texts[lang];
       <slot />
     </main>
     <footer class="site-footer">
-      <p>© Josef Fürlinger</p>
+      <p>© Josef Fürlinger · <a href="/rezepte/">{t.recipes}</a>{t.recipesNote}</p>
     </footer>
     <script is:inline>
       document.querySelector('[data-theme-toggle]').addEventListener('click', function () {

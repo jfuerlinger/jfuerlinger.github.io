@@ -33,6 +33,10 @@ describe.each(pages)('$file', ({ file, lang, other, self }) => {
     expect(html).toMatch(new RegExp(`<a [^>]*hreflang="${other}"`));
   });
 
+  it('verlinkt auf den Rezepte-Bereich', () => {
+    expect(html).toMatch(/<a [^>]*href="\/rezepte\/"/);
+  });
+
   it('hat die Platzhalter-Sektionen', () => {
     expect((html.match(/<section/g) ?? []).length).toBeGreaterThanOrEqual(3);
   });
