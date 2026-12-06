@@ -34,14 +34,14 @@ describe.each(pages)('$file Projektkarten', ({ file, groups, updated }) => {
   it('gibt jeder Karte Repo-Link, Sprache und Stand ohne Sterne', () => {
     expect(found.length).toBeGreaterThan(0);
     for (const c of found) {
-      expect(c).toMatch(/<h4[^>]*><a href="https:\/\/github\.com\/jfuerlinger\/[^"]+"/);
+      expect(c).toMatch(/<h3[^>]*><a href="https:\/\/github\.com\/jfuerlinger\/[^"]+"/);
       expect(c).toMatch(new RegExp(`class="[^"]*\\bmeta\\b[^"]*">[^<]*${updated} \\d{2}/\\d{4}<`));
       expect(c).not.toMatch(/\bstars?\b|\bsterne?\b|★|⭐/i);
     }
   });
 
   it('hat die Gruppen als Überschriften', () => {
-    for (const g of groups) expect(html).toMatch(new RegExp(`<h3[^>]*>${g}</h3>`));
+    for (const g of groups) expect(html).toMatch(new RegExp(`<h2[^>]*>${g}</h2>`));
   });
 
   it('verlinkt Projektseiten nur für Einträge mit page (serta, htl-csharp)', () => {
