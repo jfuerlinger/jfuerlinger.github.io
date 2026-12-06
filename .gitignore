@@ -7,3 +7,6 @@ _site/
 vendor/
 
 **/.history/
+node_modules/
+dist/
+.astro/
