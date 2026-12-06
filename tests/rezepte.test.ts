@@ -25,10 +25,17 @@ const pageExists = (url: string) => {
 describe('Rezept-Übersicht', () => {
   const html = read('rezepte/index.html');
 
-  it('ist zweisprachig beschriftet und verlinkt alle 5 Rezepte', () => {
-    expect(html).toContain('Rezepte');
-    expect(html).toContain('Recipes');
+  it('verlinkt alle 5 Rezepte', () => {
     for (const slug of slugs) expect(html).toContain(`href="/rezepte/${slug}/"`);
+  });
+
+  it('hat eine einsprachige deutsche Überschrift', () => {
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+    const h1 = main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '';
+    const h1Text = h1.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    expect(h1Text).toBe('Rezepte');
+    expect(h1Text).not.toMatch(/Recipes/);
+    expect(main).not.toContain('Rezepte / Recipes');
   });
 
   it('nutzt das Layout (lang, Skip-Link, main)', () => {
@@ -51,6 +58,9 @@ describe.each(slugs)('Rezept %s', (slug) => {
     expect(html).toMatch(/<html[^>]*\blang="en"/);
     expect(html).toMatch(/<h1[^>]*>[^<]+/);
     expect(html).toContain('href="/rezepte/"');
+    expect(html).toContain('← Recipes');
+    expect(html).not.toContain('Rezepte / Recipes');
+    expect(html).not.toContain('← Rezepte');
   });
 
   it('enthält nicht den deutschen Übersicht-Untertitel', () => {
