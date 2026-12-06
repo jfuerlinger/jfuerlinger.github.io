@@ -1,0 +1,75 @@
+# Allowlist: die einzige Quelle der Wahrheit, welche Repos auf der Seite erscheinen.
+# Nur öffentliche Repos von jfuerlinger/. Sprache und Stand kommen aus meta.json (npm run meta).
+- repo: jfuerlinger/subly
+  group: projects
+  order: 1
+  title: subly
+  summary:
+    de: Full-Stack-App zur Verwaltung von Abonnements mit Dashboard-Kennzahlen, Statuswechseln (aktiv, pausiert, gekündigt) und schichtweiser Architektur. Zusätzlich gibt es einen MCP-Endpunkt, über den KI-Clients Abos verwalten können.
+    en: Full-stack app for managing subscriptions, with dashboard figures, status changes (active, paused, cancelled) and a layered architecture. It also has an MCP endpoint through which AI clients can manage subscriptions.
+  tech: [ASP.NET Core 10, Vue 3, TypeScript, PostgreSQL, EF Core, .NET Aspire, GitHub Actions]
+
+- repo: jfuerlinger/tankbuch
+  group: projects
+  order: 2
+  title: tankbuch
+  summary:
+    de: Digitales Tank- und Fahrtenbuch. Ein Foto der Zapfsäule wird mit einem lokalen Vision-Modell ausgelesen, Verbrauch und Kosten werden ausgewertet. Voll funktionsfähiger Prototyp mit Unit-, Integrations- (Testcontainers) und E2E-Tests (Playwright).
+    en: Digital fuel and trip log. A photo of the pump is read with a local vision model, and consumption and costs are analysed. A fully working prototype with unit, integration (Testcontainers) and end-to-end tests (Playwright).
+  tech: [.NET 10, FastEndpoints, EF Core/Npgsql, React 19, Vite, TypeScript, SwiftUI (iOS), CLI, .NET Aspire]
+
+- repo: jfuerlinger/heic-viewer
+  group: projects
+  order: 3
+  title: heic-viewer
+  summary:
+    de: Erweiterung für den Windows-Explorer mit Vorschaubildern für HEIC/HEIF und einem Kontextmenü zum Umwandeln nach JPEG. EXIF-Daten bleiben erhalten, Originale werden nie überschrieben, defekte oder riesige Dateien werden abgefangen.
+    en: Windows Explorer extension with thumbnails for HEIC/HEIF and a context menu to convert to JPEG. EXIF data is preserved, originals are never overwritten, and broken or huge files are handled safely.
+  tech: [Rust, Windows 10/11 x64, MIT-Lizenz, Doku DE/EN]
+
+- repo: jfuerlinger/traefik-middlewares
+  group: projects
+  order: 4
+  title: traefik-middlewares
+  summary:
+    de: Kleiner Proof of Concept (2025) für ein Geo-Blocking-Middleware-Plugin für den Traefik-Reverse-Proxy. Zugriffe werden nach dem Land der Aufrufer-IP erlaubt (ISO-Länderliste).
+    en: Small proof of concept (2025) of a geo-blocking middleware for the Traefik reverse proxy. Requests are allowed by the country of the caller's IP (ISO country list).
+  tech: [C#, Traefik]
+
+- repo: jfuerlinger/squawk-box
+  group: projects
+  order: 5
+  title: squawk-box
+  summary:
+    de: Sprechstelle für Sprachsitzungen auf Basis von Azure Communication Services, als Prototyp von 2021 auf einem Raspberry Pi 4 mit 7-Zoll-Touchdisplay.
+    en: Intercom station for voice sessions based on Azure Communication Services, built as a prototype in 2021 on a Raspberry Pi 4 with a 7-inch touch display.
+  tech: [TypeScript, React, Azure Communication Services, Raspberry Pi 4]
+
+- repo: jfuerlinger/serta
+  group: projects
+  order: 6
+  title: serta
+  page: https://jfuerlinger.github.io/serta/
+  summary:
+    de: Spielerischer Discord-Bot (2020 bis 2023), der Lernfortschritt als Gesundheitspunkte verwaltet und Statistiken ausgibt. Ein Lernprojekt.
+    en: Playful Discord bot (2020 to 2023) that tracks learning progress as health points and reports statistics. A learning project.
+  tech: [TypeScript, Discord-Bot]
+
+- repo: jfuerlinger/leabox
+  group: projects
+  order: 7
+  title: leabox
+  summary:
+    de: Toniebox-Alternative auf dem Raspberry Pi. RFID-Karten starten Audio-Wiedergabe. Das README markiert das Projekt als Entwurf (2019 bis 2023).
+    en: Toniebox alternative on a Raspberry Pi. RFID cards start audio playback. The README marks the project as a draft (2019 to 2023).
+  tech: [TypeScript, Raspberry Pi Zero W, RFID-Leser RC522]
+
+- repo: jfuerlinger/htl-csharp
+  group: teaching
+  order: 8
+  title: htl-csharp
+  page: https://jfuerlinger.github.io/htl-csharp/
+  summary:
+    de: Übersichtsseite zum C#-Unterricht an der HTL Leonding. Die Themenblöcke reichen von Vererbung und Generics über Collections, Delegates, Events und Observer bis Entity Framework, mit Vorlagen und Live-Coding.
+    en: Overview page for the C# course at HTL Leonding. The topics range from inheritance and generics through collections, delegates, events and the observer pattern to Entity Framework, with templates and live coding.
+  tech: [C#, .NET, Entity Framework]

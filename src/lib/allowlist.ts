@@ -1,3 +1,4 @@
+import { parse } from 'yaml';
 export type Group = 'projects' | 'teaching';
 
 export interface Project {
@@ -75,4 +76,13 @@ export function validateAllowlist(raw: unknown): AllowlistResult {
   });
 
   return { projects, errors };
+}
+
+/** Liest die Allowlist aus YAML-Text; ungültiges YAML wird als Fehler gemeldet. */
+export function parseAllowlistYaml(text: string): AllowlistResult {
+  try {
+    return validateAllowlist(parse(text));
+  } catch (e) {
+    return { projects: [], errors: [`YAML nicht lesbar: ${(e as Error).message}`] };
+  }
 }
