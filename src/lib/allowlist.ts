@@ -18,7 +18,7 @@ export interface AllowlistResult {
 }
 
 const OWNER = 'jfuerlinger/';
-const REPO_PATTERN = /^jfuerlinger\/[A-Za-z0-9._-]+$/;
+const REPO_PATTERN = new RegExp(`^${OWNER}[A-Za-z0-9._-]+$`);
 const PAGE_PREFIX = 'https://jfuerlinger.github.io/';
 const GROUPS: readonly string[] = ['projects', 'teaching'];
 
