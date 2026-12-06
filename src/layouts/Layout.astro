@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+
+interface Props {
+  lang: 'de' | 'en';
+  title: string;
+  description: string;
+  /** Pfad einer Unterseite ohne Sprachvariante; setzt Canonical und lässt hreflang weg. */
+  path?: string;
+}
+
+const { lang, title, description, path } = Astro.props;
+const site = 'https://jfuerlinger.github.io';
+const urls = { de: `${site}/`, en: `${site}/en/` };
+const canonical = path ? `${site}${path}` : urls[lang];
+const other = lang === 'de' ? 'en' : 'de';
+const texts = {
+  de: { skip: 'Zum Inhalt springen', nav: 'Sprache und Darstellung', theme: 'Darstellung wechseln', recipes: 'Rezepte', recipesNote: ' (auf Englisch)', switchLabel: 'English version', switchText: 'EN', locale: 'de_AT', altLocale: 'en_US' },
+  en: { skip: 'Skip to content', nav: 'Language and appearance', theme: 'Toggle appearance', recipes: 'Recipes', recipesNote: '', switchLabel: 'Deutsche Version', switchText: 'DE', locale: 'en_US', altLocale: 'de_AT' },
+};
+const t = texts[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1016" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {!path && <link rel="alternate" hreflang="de" href={urls.de} />}
+    {!path && <link rel="alternate" hreflang="en" href={urls.en} />}
+    {!path && <link rel="alternate" hreflang="x-default" href={urls.de} />}
+    <link rel="icon" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:locale:alternate" content={t.altLocale} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      (function () {
+        try {
+          var s = localStorage.getItem('theme');
+          if (s === 'light' || s === 'dark') document.documentElement.setAttribute('data-theme', s);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <p class="site-name"><a href={urls[lang]}>Josef Fürlinger</a></p>
+      <slot name="nav" />
+      <nav class="controls" aria-label={t.nav}>
+        <a href={urls[other]} hreflang={other} lang={other} aria-label={t.switchLabel}>{t.switchText}</a>
+        <button type="button" data-theme-toggle aria-label={t.theme}>
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg>
+        </button>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>© Josef Fürlinger · <a href="/rezepte/">{t.recipes}</a>{t.recipesNote}</p>
+    </footer>
+    <script is:inline>
+      document.querySelector('[data-theme-toggle]').addEventListener('click', function () {
+        var root = document.documentElement;
+        var cur = root.getAttribute('data-theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var next = cur === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    </script>
+  </body>
+</html>

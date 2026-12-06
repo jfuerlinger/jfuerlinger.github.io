@@ -1,0 +1,21 @@
+---
+import { profile, type Lang } from '../data/profile';
+import { sectionIds } from '../data/sections';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = profile[lang];
+const ids = sectionIds[lang];
+const items = [
+  { id: ids.projects, label: t.projectsHeading },
+  { id: ids.career, label: t.stationsHeading },
+  { id: ids.tech, label: t.techHeading },
+];
+---
+<nav class="anchor-nav" aria-label={t.anchorNav}>
+  <ul>
+    {items.map((i) => <li><a href={`#${i.id}`}>{i.label}</a></li>)}
+  </ul>
+</nav>

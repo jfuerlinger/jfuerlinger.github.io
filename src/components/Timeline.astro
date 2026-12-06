@@ -1,0 +1,27 @@
+---
+import type { Lang } from '../data/profile';
+
+interface Item {
+  period: Record<Lang, string>;
+  title: Record<Lang, string>;
+  place: string;
+  details?: Record<Lang, string>;
+}
+interface Props {
+  lang: Lang;
+  items: Item[];
+}
+const { lang, items } = Astro.props;
+---
+<ol class="timeline">
+  {items.map((s) => (
+    <li>
+      <span class="tl-period">{s.period[lang]}</span>
+      <div class="tl-body">
+        <span class="tl-title">{s.title[lang]}</span>
+        <span class="tl-place">{s.place}</span>
+        {s.details && <span class="tl-details">{s.details[lang]}</span>}
+      </div>
+    </li>
+  ))}
+</ol>

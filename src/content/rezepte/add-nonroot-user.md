@@ -1,6 +1,8 @@
-# Add `non root` user on docker host and enable ssh access
-
-[Back](../README.md)
+---
+title: "Add non-root user on docker host and enable ssh access"
+description: "Create a dedicated non-root user on the Docker host and log in with an SSH key."
+order: 2
+---
 
 I don't want to have to work with the root user on my Docker host. For this reason, I always create a dedicated user who must also be authorised for the Docker daemon.
 
@@ -96,5 +98,3 @@ These are the necessary steps:
 - [How to Add User to Sudoers or Sudo Group on Ubuntu](https://phoenixnap.com/kb/how-to-create-sudo-user-on-ubuntu)
 - [How to create a sudo user on Ubuntu and allow SSH login](https://thucnc.medium.com/how-to-create-a-sudo-user-on-ubuntu-and-allow-ssh-login-20e28065d9ff)
 - [Creating and Using SSH Keys in Windows](https://www.purdue.edu/science/scienceit/ssh-keys-windows.html)
-
-[Back](../README.md)

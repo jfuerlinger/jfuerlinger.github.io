@@ -1,6 +1,8 @@
-# Use Docker context command to control a remote docker daemon
-
-[Back](../README.md)
+---
+title: "Use Docker context command to control a remote docker daemon"
+description: "Control a Docker daemon on a Proxmox VM from a work computer with a Docker context."
+order: 1
+---
 
 My initial situation is my work computer with Docker Desktop installed and my Docker VM hosted on a Proxmox.
 
@@ -82,4 +84,3 @@ docker context use default
 
 - [Configure remote access for Docker daemon](https://docs.docker.com/config/daemon/remote-access/)
   
-[Back](../README.md)

@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import { recipesCopy } from '../../data/recipes-copy.ts';
+import Layout from '../../layouts/Layout.astro';
+
+const recipes = (await getCollection('rezepte')).sort((a, b) => a.data.order - b.data.order);
+const copy = recipesCopy.de;
+---
+<Layout
+  lang="de"
+  path="/rezepte/"
+  title={`${copy.title} – Josef Fürlinger`}
+  description={copy.description}
+>
+  <h1>{copy.title}</h1>
+  <p>{copy.subtitle}</p>
+  <ul class="recipe-list">
+    {recipes.map((r) => (
+      <li>
+        <a href={`/rezepte/${r.id}/`} lang="en">{r.data.title}</a>
+        <p class="muted" lang="en">{r.data.description}</p>
+      </li>
+    ))}
+  </ul>
+</Layout>

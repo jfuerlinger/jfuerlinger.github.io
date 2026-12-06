@@ -1,0 +1,20 @@
+---
+import { profile, techGroups, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = profile[lang];
+---
+<div class="tech-grid">
+  {techGroups.map((g) => (
+    <div class="tech-group">
+      <h3>{g.label[lang]}</h3>
+      <ul>
+        {g.items[lang].map((i) => <li>{i}</li>)}
+      </ul>
+    </div>
+  ))}
+</div>
+<p class="muted tech-also">{t.techAlso}</p>
