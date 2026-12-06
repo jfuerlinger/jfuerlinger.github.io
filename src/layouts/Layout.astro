@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import displayLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
+import textLatin from '@fontsource-variable/literata/files/literata-latin-wght-normal.woff2?url';
 
 interface Props {
   lang: 'de' | 'en';
@@ -27,9 +28,10 @@ const t = texts[lang];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0e1016" media="(prefers-color-scheme: dark)" />
-    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#f1f4f8" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b2a4e" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={textLatin} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />

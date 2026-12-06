@@ -6,9 +6,14 @@ export function formatUpdated(pushedAt: string): string {
   return `${String(d.getUTCMonth() + 1).padStart(2, '0')}/${d.getUTCFullYear()}`;
 }
 
+/** Teile der Meta-Angabe getrennt: Sprache (falls bekannt) und „zuletzt aktualisiert MM/JJJJ“. */
+export function metaParts(meta: RepoMeta, lang: 'de' | 'en'): { language: string | null; updated: string } {
+  const label = lang === 'de' ? 'zuletzt aktualisiert' : 'last updated';
+  return { language: meta.language || null, updated: `${label} ${formatUpdated(meta.pushedAt)}` };
+}
+
 /** Zeile „Sprache · zuletzt aktualisiert MM/JJJJ“. */
 export function metaLine(meta: RepoMeta, lang: 'de' | 'en'): string {
-  const label = lang === 'de' ? 'zuletzt aktualisiert' : 'last updated';
-  const updated = `${label} ${formatUpdated(meta.pushedAt)}`;
-  return meta.language ? `${meta.language} · ${updated}` : updated;
+  const { language, updated } = metaParts(meta, lang);
+  return language ? `${language} · ${updated}` : updated;
 }

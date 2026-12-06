@@ -1,6 +1,6 @@
 ---
 import { loadProjects } from '../data/projects';
-import { metaLine } from '../lib/format';
+import { metaParts } from '../lib/format';
 import { profile, type Lang } from '../data/profile';
 import type { Group } from '../lib/allowlist';
 
@@ -21,16 +21,24 @@ const projects = loadProjects().filter((p) => p.group === group);
     const feature = p.repo === FEATURE_REPO;
     const chips = feature ? p.tech : p.tech.slice(0, CHIPS);
     const rest = feature ? [] : p.tech.slice(CHIPS);
+    const meta = metaParts(p.meta, lang);
     return (
       <article class="project" data-feature={feature ? '' : undefined}>
-        <h3 class="project-title"><a href={`https://github.com/${p.repo}`} rel="noopener">{p.title}</a></h3>
-        <p class="summary">{p.summary[lang]}</p>
-        <ul class="chips" aria-label="Tech">
-          {chips.map((c) => <li>{c}</li>)}
-        </ul>
-        {rest.length > 0 && <p class="more-tech muted">+ {rest.join(', ')}</p>}
-        <p class="muted meta">{metaLine(p.meta, lang)}</p>
-        {p.page && <p class="page-link"><a href={p.page}>{t.pageLabel}</a></p>}
+        <div class="project-key">
+          <h3 class="project-title"><a href={`https://github.com/${p.repo}`} rel="noopener">{p.title}</a></h3>
+          <p class="muted meta">
+            {meta.language && <span class="meta-lang">{meta.language}</span>}
+            <span>{meta.updated}</span>
+          </p>
+          {p.page && <p class="page-link"><a href={p.page}>{t.pageLabel}</a></p>}
+        </div>
+        <div class="project-body">
+          <p class="summary">{p.summary[lang]}</p>
+          <ul class="chips" aria-label="Tech">
+            {chips.map((c) => <li>{c}</li>)}
+          </ul>
+          {rest.length > 0 && <p class="more-tech muted">+ {rest.join(', ')}</p>}
+        </div>
       </article>
     );
   })}

@@ -1,6 +1,5 @@
 ---
 import Hero from './Hero.astro';
-import StatsBar from './StatsBar.astro';
 import ProjectCards from './ProjectCards.astro';
 import Timeline from './Timeline.astro';
 import TechFocus from './TechFocus.astro';
@@ -15,7 +14,6 @@ const t = profile[lang];
 const ids = sectionIds[lang];
 ---
 <Hero lang={lang} />
-<StatsBar lang={lang} />
 <section class="section" aria-labelledby={ids.projects}>
   <h2 id={ids.projects}>{t.projectsHeading}</h2>
   <ProjectCards lang={lang} group="projects" />

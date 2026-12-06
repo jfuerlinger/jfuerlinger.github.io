@@ -35,7 +35,7 @@ describe.each(pages)('$file Projektkarten', ({ file, groups, updated }) => {
     expect(found.length).toBeGreaterThan(0);
     for (const c of found) {
       expect(c).toMatch(/<h3[^>]*><a href="https:\/\/github\.com\/jfuerlinger\/[^"]+"/);
-      expect(c).toMatch(new RegExp(`class="[^"]*\\bmeta\\b[^"]*">[^<]*${updated} \\d{2}/\\d{4}<`));
+      expect(c).toMatch(new RegExp(`class="[^"]*\\bmeta\\b[^"]*">(?:<span class="meta-lang">[^<]+</span>)?<span>${updated} \\d{2}/\\d{4}</span>`));
       expect(c).not.toMatch(/\bstars?\b|\bsterne?\b|★|⭐/i);
     }
   });
