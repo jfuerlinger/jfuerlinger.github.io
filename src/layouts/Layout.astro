@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 interface Props {
   lang: 'de' | 'en';
@@ -26,6 +27,9 @@ const t = texts[lang];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0e1016" media="(prefers-color-scheme: dark)" />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -53,9 +57,12 @@ const t = texts[lang];
     <a class="skip-link" href="#main">{t.skip}</a>
     <header class="site-header">
       <p class="site-name"><a href={urls[lang]}>Josef Fürlinger</a></p>
+      <slot name="nav" />
       <nav class="controls" aria-label={t.nav}>
         <a href={urls[other]} hreflang={other} lang={other} aria-label={t.switchLabel}>{t.switchText}</a>
-        <button type="button" data-theme-toggle aria-label={t.theme}>◐</button>
+        <button type="button" data-theme-toggle aria-label={t.theme}>
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path fill="currentColor" d="M8 1.75a6.25 6.25 0 0 1 0 12.5z"/></svg>
+        </button>
       </nav>
     </header>
     <main id="main" tabindex="-1">

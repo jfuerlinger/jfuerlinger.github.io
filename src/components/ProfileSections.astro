@@ -1,51 +1,37 @@
 ---
+import Hero from './Hero.astro';
+import StatsBar from './StatsBar.astro';
 import ProjectCards from './ProjectCards.astro';
-import { education, links, profile, stations, type Lang } from '../data/profile';
+import Timeline from './Timeline.astro';
+import TechFocus from './TechFocus.astro';
+import { education, profile, stations, type Lang } from '../data/profile';
+import { sectionIds } from '../data/sections';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = profile[lang];
-const ids = lang === 'de'
-  ? { profile: 'profil', career: 'stationen', education: 'ausbildung', links: 'links', projects: 'projekte' }
-  : { profile: 'profile', career: 'career', education: 'education', links: 'links', projects: 'projects' };
+const ids = sectionIds[lang];
 ---
-<p class="muted">{lang === 'de' ? 'Oberösterreich, Österreich' : 'Upper Austria, Austria'}</p>
-<section aria-labelledby={ids.profile}>
-  <h2 id={ids.profile}>{t.summaryHeading}</h2>
-  {t.summary.map((p) => <p>{p}</p>)}
-</section>
-<section aria-labelledby={ids.career}>
-  <h2 id={ids.career}>{t.stationsHeading}</h2>
-  <ul class="stations">
-    {stations.map((s) => (
-      <li>
-        <strong>{s.period[lang]}</strong> · {s.title[lang]}, {s.place}
-        {s.details && <><br /><span class="muted">{s.details[lang]}</span></>}
-      </li>
-    ))}
-  </ul>
-</section>
-<section aria-labelledby={ids.education}>
-  <h2 id={ids.education}>{t.educationHeading}</h2>
-  <ul class="stations">
-    {education.map((s) => (
-      <li>
-        <strong>{s.period[lang]}</strong> · {s.title[lang]}, {s.place}
-        {s.details && <><br /><span class="muted">{s.details[lang]}</span></>}
-      </li>
-    ))}
-  </ul>
-</section>
-<section aria-labelledby={ids.links}>
-  <h2 id={ids.links}>{t.linksHeading}</h2>
-  <ul>
-    <li><a href={links.github} rel="noopener">{t.linkLabels.github}</a></li>
-    <li><a href={links.linkedin} rel="noopener">{t.linkLabels.linkedin}</a></li>
-  </ul>
-</section>
-<section aria-labelledby={ids.projects}>
+<Hero lang={lang} />
+<StatsBar lang={lang} />
+<section class="section" aria-labelledby={ids.projects}>
   <h2 id={ids.projects}>{t.projectsHeading}</h2>
-  <ProjectCards lang={lang} />
+  <ProjectCards lang={lang} group="projects" />
+</section>
+<section class="section teaching" aria-labelledby={ids.teaching}>
+  <h2 id={ids.teaching}>{t.teachingHeading}</h2>
+  <ProjectCards lang={lang} group="teaching" />
+</section>
+<section class="section" aria-labelledby={ids.career}>
+  <h2 id={ids.career}>{t.stationsHeading}</h2>
+  <h3>{t.workHeading}</h3>
+  <Timeline lang={lang} items={stations} />
+  <h3>{t.educationHeading}</h3>
+  <Timeline lang={lang} items={education} />
+</section>
+<section class="section" aria-labelledby={ids.tech}>
+  <h2 id={ids.tech}>{t.techHeading}</h2>
+  <TechFocus lang={lang} />
 </section>

@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { yearsSinceYear, completedYearsSince } from './stats.ts';
+import { yearsSinceYear, completedYearsSince, formatCount } from './stats.ts';
+
+describe('formatCount (unabhängig von ICU/Node-Version)', () => {
+  it('trennt Tausender mit Punkt (DE) bzw. Komma (EN)', () => {
+    expect(formatCount(4076, 'de')).toBe('4.076');
+    expect(formatCount(4076, 'en')).toBe('4,076');
+    expect(formatCount(182, 'de')).toBe('182');
+    expect(formatCount(1234567, 'en')).toBe('1,234,567');
+  });
+});
 
 describe('yearsSinceYear (Jahre bei smartpoint, seit 2009)', () => {
   it('rechnet Kalenderjahr minus Startjahr', () => {

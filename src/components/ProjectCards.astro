@@ -1,35 +1,37 @@
 ---
 import { loadProjects } from '../data/projects';
 import { metaLine } from '../lib/format';
+import { profile, type Lang } from '../data/profile';
 import type { Group } from '../lib/allowlist';
 
 interface Props {
-  lang: 'de' | 'en';
+  lang: Lang;
+  group: Group;
 }
-const { lang } = Astro.props;
-const all = loadProjects();
-const groups: { id: Group; label: string; pageLabel: string }[] =
-  lang === 'de'
-    ? [
-        { id: 'projects', label: 'Projekte', pageLabel: 'Projektseite' },
-        { id: 'teaching', label: 'Lehre', pageLabel: 'Projektseite' },
-      ]
-    : [
-        { id: 'projects', label: 'Projects', pageLabel: 'Project page' },
-        { id: 'teaching', label: 'Teaching', pageLabel: 'Project page' },
-      ];
+const { lang, group } = Astro.props;
+const t = profile[lang];
+/** Feature-Karte (über zwei Spalten am Desktop). */
+const FEATURE_REPO = 'jfuerlinger/subly';
+/** Normale Karten zeigen die ersten Tech-Tags als Chips, der Rest steht als ruhige Zeile darunter. */
+const CHIPS = 4;
+const projects = loadProjects().filter((p) => p.group === group);
 ---
-{groups.map((g) => (
-  <div class="project-group">
-    <h3>{g.label}</h3>
-    {all.filter((p) => p.group === g.id).map((p) => (
-      <article class="project">
-        <h4 class="project-title"><a href={`https://github.com/${p.repo}`} rel="noopener">{p.title}</a></h4>
-        <p>{p.summary[lang]}</p>
-        <p class="muted">{p.tech.join(', ')}</p>
+<div class="cards">
+  {projects.map((p) => {
+    const feature = p.repo === FEATURE_REPO;
+    const chips = feature ? p.tech : p.tech.slice(0, CHIPS);
+    const rest = feature ? [] : p.tech.slice(CHIPS);
+    return (
+      <article class="project" data-feature={feature ? '' : undefined}>
+        <h3 class="project-title"><a href={`https://github.com/${p.repo}`} rel="noopener">{p.title}</a></h3>
+        <p class="summary">{p.summary[lang]}</p>
+        <ul class="chips" aria-label="Tech">
+          {chips.map((c) => <li>{c}</li>)}
+        </ul>
+        {rest.length > 0 && <p class="more-tech muted">+ {rest.join(', ')}</p>}
         <p class="muted meta">{metaLine(p.meta, lang)}</p>
-        {p.page && <p><a href={p.page}>{g.pageLabel}</a></p>}
+        {p.page && <p class="page-link"><a href={p.page}>{t.pageLabel}</a></p>}
       </article>
-    ))}
-  </div>
-))}
+    );
+  })}
+</div>

@@ -1,3 +1,8 @@
+/** Ganzzahl mit Tausendertrenner (DE: Punkt, EN: Komma), ohne Intl, damit das Ergebnis stabil bleibt. */
+export function formatCount(n: number, lang: 'de' | 'en'): string {
+  return String(Math.trunc(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'de' ? '.' : ',');
+}
+
 /** Kalenderjahr (UTC) minus Startjahr. */
 export function yearsSinceYear(startYear: number, now: Date): number {
   return Math.max(0, now.getUTCFullYear() - startYear);

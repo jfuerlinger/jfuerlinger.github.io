@@ -1,9 +1,10 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import ProfileSections from '../../components/ProfileSections.astro';
+import AnchorNav from '../../components/AnchorNav.astro';
 import { profile } from '../../data/profile';
 ---
 <Layout lang="en" title={profile.en.title} description={profile.en.description}>
-  <h1>Josef Fürlinger</h1>
+  <AnchorNav lang="en" slot="nav" />
   <ProfileSections lang="en" />
 </Layout>

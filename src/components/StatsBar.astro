@@ -1,0 +1,24 @@
+---
+import { buildStats, STATS_AS_OF } from '../data/stats';
+import { formatCount } from '../lib/stats';
+import { profile, type Lang } from '../data/profile';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = profile[lang];
+// Beim Build berechnet; der wöchentliche Cron hält die Jahre aktuell.
+const stats = buildStats();
+---
+<section class="stats-section" aria-label={t.statsLabel}>
+  <dl class="stats">
+    {stats.map((s) => (
+      <div class="stat">
+        <dt>{s.label[lang]}</dt>
+        <dd>{formatCount(s.value, lang)}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="stats-asof">{t.statsAsOf} {STATS_AS_OF}</p>
+</section>

@@ -19,31 +19,51 @@ export const profile = {
     title: 'Josef Fürlinger – Softwareentwickler und Lehrer',
     description:
       'Josef Fürlinger, Oberösterreich: Lead Developer & Solution Architect bei smartpoint und Professor an der HTL Leonding. Profil, Stationen und Projekte.',
+    tagline: 'Softwareentwicklung · Architektur · Lehre',
+    place: 'Oberösterreich, Österreich',
     summaryHeading: 'Profil',
     summary: [
       'Ich bin Josef „Joe“ Fürlinger aus Oberösterreich. Ich arbeite als Lead Developer & Solution Architect bei smartpoint in Linz, einer IT-Beratung im Microsoft-Umfeld, und unterrichte als Professor Informatik und Programmieren an der HTL Leonding.',
       'Meine Themen sind C# und .NET (ASP.NET Core, Entity Framework, Aspire), TypeScript (Vue, React, Angular), Docker und Homelab sowie Azure. Dazu kommen kleinere Arbeiten in Rust und Swift.',
     ],
     stationsHeading: 'Stationen',
+    workHeading: 'Berufliches',
     educationHeading: 'Ausbildung',
     linksHeading: 'Links',
     linkLabels: { github: 'Josef Fürlinger auf GitHub', linkedin: 'Josef Fürlinger auf LinkedIn' },
     projectsHeading: 'Projekte',
+    teachingHeading: 'Lehre',
+    pageLabel: 'Projektseite',
+    techHeading: 'Schwerpunkte',
+    techAlso: 'Außerdem: Rust, Swift',
+    statsLabel: 'Kennzahlen',
+    statsAsOf: 'Stand',
+    anchorNav: 'Abschnitte',
   },
   en: {
     title: 'Josef Fürlinger – Software developer and teacher',
     description:
       'Josef Fürlinger, Upper Austria: Lead Developer & Solution Architect at smartpoint and professor at HTL Leonding. Profile, career and projects.',
+    tagline: 'Software engineering · Architecture · Teaching',
+    place: 'Upper Austria, Austria',
     summaryHeading: 'Profile',
     summary: [
       'I am Josef “Joe” Fürlinger from Upper Austria. I work as Lead Developer & Solution Architect at smartpoint in Linz, an IT consultancy in the Microsoft ecosystem, and teach computer science and programming as a professor at HTL Leonding.',
       'My topics are C# and .NET (ASP.NET Core, Entity Framework, Aspire), TypeScript (Vue, React, Angular), Docker and homelab, and Azure. In addition, smaller work in Rust and Swift.',
     ],
     stationsHeading: 'Career',
+    workHeading: 'Experience',
     educationHeading: 'Education',
     linksHeading: 'Links',
     linkLabels: { github: 'Josef Fürlinger on GitHub', linkedin: 'Josef Fürlinger on LinkedIn' },
     projectsHeading: 'Projects',
+    teachingHeading: 'Teaching',
+    pageLabel: 'Project page',
+    techHeading: 'Focus areas',
+    techAlso: 'Also: Rust, Swift',
+    statsLabel: 'Key figures',
+    statsAsOf: 'As of',
+    anchorNav: 'Sections',
   },
 } as const;
 
@@ -87,5 +107,41 @@ export const education: Station[] = [
     period: { de: '1998–2003', en: '1998–2003' },
     title: { de: 'HTL Leonding, Matura in EDV und Organisation', en: 'HTL Leonding, Matura in IT and organisation' },
     place: 'Leonding',
+  },
+];
+
+/** Tech-Schwerpunkte: nur Begriffe, die sich aus den Repos und dem Brief belegen lassen. */
+export const techGroups: { id: string; label: Record<Lang, string>; items: Record<Lang, string[]> }[] = [
+  {
+    id: 'backend',
+    label: { de: 'Backend', en: 'Backend' },
+    items: {
+      de: ['C#', '.NET / ASP.NET Core', 'Entity Framework Core', 'FastEndpoints', 'PostgreSQL'],
+      en: ['C#', '.NET / ASP.NET Core', 'Entity Framework Core', 'FastEndpoints', 'PostgreSQL'],
+    },
+  },
+  {
+    id: 'frontend',
+    label: { de: 'Frontend', en: 'Frontend' },
+    items: {
+      de: ['TypeScript', 'Vue', 'React', 'Angular', 'Vite'],
+      en: ['TypeScript', 'Vue', 'React', 'Angular', 'Vite'],
+    },
+  },
+  {
+    id: 'cloud',
+    label: { de: 'Cloud / DevOps', en: 'Cloud / DevOps' },
+    items: {
+      de: ['Azure', 'Docker', 'GitHub Actions', '.NET Aspire', 'Traefik', 'Homelab'],
+      en: ['Azure', 'Docker', 'GitHub Actions', '.NET Aspire', 'Traefik', 'Homelab'],
+    },
+  },
+  {
+    id: 'teaching',
+    label: { de: 'Lehre', en: 'Teaching' },
+    items: {
+      de: ['Programmieren in C#', 'Entity Framework', 'Collections', 'Events und Observer', 'Live-Coding'],
+      en: ['Programming in C#', 'Entity Framework', 'Collections', 'Events and observer', 'Live coding'],
+    },
   },
 ];
