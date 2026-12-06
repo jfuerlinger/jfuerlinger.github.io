@@ -36,6 +36,12 @@ describe('Rezept-Übersicht', () => {
     expect(html).toContain('class="skip-link"');
     expect(html).toContain('<main id="main"');
   });
+
+  it('zeigt nur den deutschen Untertitel, nicht den englischen', () => {
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? '';
+    expect(main).toContain('Anleitungen aus meinem Homelab, jeweils auf Englisch.');
+    expect(main).not.toContain('Notes from my homelab, written in English.');
+  });
 });
 
 describe.each(slugs)('Rezept %s', (slug) => {
@@ -45,6 +51,10 @@ describe.each(slugs)('Rezept %s', (slug) => {
     expect(html).toMatch(/<html[^>]*\blang="en"/);
     expect(html).toMatch(/<h1[^>]*>[^<]+/);
     expect(html).toContain('href="/rezepte/"');
+  });
+
+  it('enthält nicht den deutschen Übersicht-Untertitel', () => {
+    expect(html).not.toContain('Anleitungen aus meinem Homelab, jeweils auf Englisch.');
   });
 
   it('enthält keine alten README-Links', () => {
