@@ -11,7 +11,7 @@ const t = profile[lang];
 // Beim Build berechnet; der wöchentliche Cron hält die Jahre aktuell.
 const stats = buildStats();
 ---
-<section class="stats-section" aria-label={t.statsLabel}>
+<div class="stats-section" role="group" aria-label={t.statsLabel}>
   <dl class="stats">
     {stats.map((s) => (
       <div class="stat">
@@ -20,5 +20,8 @@ const stats = buildStats();
       </div>
     ))}
   </dl>
-  <p class="stats-asof">{t.statsAsOf} {STATS_AS_OF}</p>
-</section>
+  <div class="sheet-note">
+    <p class="place">{t.place}</p>
+    <p class="stats-asof">{t.statsAsOf} {STATS_AS_OF}</p>
+  </div>
+</div>
