@@ -1,4 +1,5 @@
 ---
+import ProjectCards from './ProjectCards.astro';
 import { education, links, profile, stations, type Lang } from '../data/profile';
 
 interface Props {
@@ -46,5 +47,5 @@ const ids = lang === 'de'
 </section>
 <section aria-labelledby={ids.projects}>
   <h2 id={ids.projects}>{t.projectsHeading}</h2>
-  <p class="muted">{t.projectsPlaceholder}</p>
+  <ProjectCards lang={lang} />
 </section>

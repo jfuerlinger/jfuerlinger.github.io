@@ -233,3 +233,25 @@ button {
 .stations li {
   margin-block: 0.75rem;
 }
+
+.project-group h3 {
+  margin-block: 1.75rem 0.5rem;
+  font-size: 1.0625rem;
+}
+
+.project {
+  margin-block: 1.25rem;
+}
+
+.project p {
+  margin-block: 0.25rem;
+}
+
+.project-title {
+  margin: 0;
+  font-size: 1.0625rem;
+}
+
+.project .meta {
+  font-size: 0.9375rem;
+}

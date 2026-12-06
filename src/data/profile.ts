@@ -29,7 +29,6 @@ export const profile = {
     linksHeading: 'Links',
     linkLabels: { github: 'Josef Fürlinger auf GitHub', linkedin: 'Josef Fürlinger auf LinkedIn' },
     projectsHeading: 'Projekte',
-    projectsPlaceholder: 'Platzhalter, Inhalt folgt.',
   },
   en: {
     title: 'Josef Fürlinger – Software developer and teacher',
@@ -45,7 +44,6 @@ export const profile = {
     linksHeading: 'Links',
     linkLabels: { github: 'Josef Fürlinger on GitHub', linkedin: 'Josef Fürlinger on LinkedIn' },
     projectsHeading: 'Projects',
-    projectsPlaceholder: 'Placeholder, content to follow.',
   },
 } as const;
 
