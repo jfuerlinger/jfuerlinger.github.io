@@ -42,8 +42,11 @@ describe.each(pages)('$file', ({ file, lang, other, self }) => {
     const external = tags.filter(
       (t) => /\b(?:src|href)="(?:https?:)?\/\//.test(t) && !/rel="(?:alternate|canonical)"/.test(t),
     );
-    // Erlaubt sind nur Links zu den eigenen Seiten.
-    const foreign = external.filter((t) => !/(?:src|href)="https:\/\/jfuerlinger\.github\.io\//.test(t));
+    // Erlaubt: eigene Seiten und die beiden Profil-Links (nur Navigation, kein Ressourcen-Laden).
+    const profileLink = /<a [^>]*href="https:\/\/(?:github\.com\/jfuerlinger|www\.linkedin\.com\/in\/josef-f%C3%BCrlinger-417ba025)"/;
+    const foreign = external.filter(
+      (t) => !/(?:src|href)="https:\/\/jfuerlinger\.github\.io\//.test(t) && !profileLink.test(t),
+    );
     expect(foreign).toEqual([]);
     expect(html).not.toMatch(/url\(\s*['"]?https?:/);
     expect(html).not.toMatch(/@import/);

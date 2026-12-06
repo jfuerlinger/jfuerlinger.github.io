@@ -224,3 +224,12 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+.stations {
+  list-style: none;
+  padding: 0;
+}
+
+.stations li {
+  margin-block: 0.75rem;
+}

@@ -1,22 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ProfileSections from '../components/ProfileSections.astro';
+import { profile } from '../data/profile';
 ---
-<Layout
-  lang="de"
-  title="Josef Fürlinger – Softwareentwickler und Lehrer"
-  description="Persönliche Seite von Josef Fürlinger: Profil, Stationen und Projekte."
->
+<Layout lang="de" title={profile.de.title} description={profile.de.description}>
   <h1>Josef Fürlinger</h1>
-  <section aria-labelledby="profil">
-    <h2 id="profil">Profil</h2>
-    <p class="muted">Platzhalter, Inhalt folgt.</p>
-  </section>
-  <section aria-labelledby="stationen">
-    <h2 id="stationen">Stationen</h2>
-    <p class="muted">Platzhalter, Inhalt folgt.</p>
-  </section>
-  <section aria-labelledby="projekte">
-    <h2 id="projekte">Projekte</h2>
-    <p class="muted">Platzhalter, Inhalt folgt.</p>
-  </section>
+  <ProfileSections lang="de" />
 </Layout>
