@@ -1,6 +1,6 @@
 /*
   Farben und Kontraste (WCAG 2.x, relative Luminanz). Ein Akzentton (Indigo), sonst Neutraltöne.
-  Hell und Dunkel sind getrennt abgestimmt, nicht invertiert. Berechnet mit dem Skript im Ticket-Verzeichnis.
+  Hell und Dunkel sind getrennt abgestimmt, nicht invertiert. Verhältnis (L1+0,05)/(L2+0,05) mit relativer Luminanz nach WCAG 2.x, je Wert nachgerechnet.
 
   Hell   bg #fafafc, surface #ffffff, tint #eef0fb
     text    #14161c  17,35:1 auf bg, 18,08:1 auf surface   (AA 4,5:1, AAA)
