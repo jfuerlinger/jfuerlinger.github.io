@@ -5,11 +5,14 @@ interface Props {
   lang: 'de' | 'en';
   title: string;
   description: string;
+  /** Pfad einer Unterseite ohne Sprachvariante; setzt Canonical und lässt hreflang weg. */
+  path?: string;
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, path } = Astro.props;
 const site = 'https://jfuerlinger.github.io';
 const urls = { de: `${site}/`, en: `${site}/en/` };
+const canonical = path ? `${site}${path}` : urls[lang];
 const other = lang === 'de' ? 'en' : 'de';
 const texts = {
   de: { skip: 'Zum Inhalt springen', nav: 'Sprache und Darstellung', theme: 'Darstellung wechseln', switchLabel: 'English version', switchText: 'EN', locale: 'de_AT', altLocale: 'en_US' },
@@ -25,15 +28,15 @@ const t = texts[lang];
     <meta name="color-scheme" content="light dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={urls[lang]} />
-    <link rel="alternate" hreflang="de" href={urls.de} />
-    <link rel="alternate" hreflang="en" href={urls.en} />
-    <link rel="alternate" hreflang="x-default" href={urls.de} />
+    <link rel="canonical" href={canonical} />
+    {!path && <link rel="alternate" hreflang="de" href={urls.de} />}
+    {!path && <link rel="alternate" hreflang="en" href={urls.en} />}
+    {!path && <link rel="alternate" hreflang="x-default" href={urls.de} />}
     <link rel="icon" href="/favicon.png" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={urls[lang]} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={t.locale} />
     <meta property="og:locale:alternate" content={t.altLocale} />
     <meta name="twitter:card" content="summary" />

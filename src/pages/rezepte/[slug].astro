@@ -1,0 +1,25 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const recipes = await getCollection('rezepte');
+  return recipes.map((recipe) => ({ params: { slug: recipe.id }, props: { recipe } }));
+}
+
+const { recipe } = Astro.props;
+const { Content } = await render(recipe);
+---
+<Layout
+  lang="en"
+  path={`/rezepte/${recipe.id}/`}
+  title={`${recipe.data.title} – Josef Fürlinger`}
+  description={recipe.data.description}
+>
+  <p><a href="/rezepte/">← Rezepte / Recipes</a></p>
+  <article class="recipe">
+    <h1>{recipe.data.title}</h1>
+    <Content />
+  </article>
+  <p><a href="/rezepte/">← Rezepte / Recipes</a></p>
+</Layout>

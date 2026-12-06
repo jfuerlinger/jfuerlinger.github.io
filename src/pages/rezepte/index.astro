@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const recipes = (await getCollection('rezepte')).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout
+  lang="de"
+  path="/rezepte/"
+  title="Rezepte / Recipes – Josef Fürlinger"
+  description="Homelab-Rezepte zu Docker, SSH und USB über TCP (Englisch) / Homelab recipes on Docker, SSH and USB over TCP."
+>
+  <h1>Rezepte <span class="muted">/ Recipes</span></h1>
+  <p>
+    Anleitungen aus meinem Homelab, jeweils auf Englisch.
+    <span class="muted" lang="en">Notes from my homelab, written in English.</span>
+  </p>
+  <ul class="recipe-list">
+    {recipes.map((r) => (
+      <li>
+        <a href={`/rezepte/${r.id}/`} lang="en">{r.data.title}</a>
+        <p class="muted" lang="en">{r.data.description}</p>
+      </li>
+    ))}
+  </ul>
+</Layout>
