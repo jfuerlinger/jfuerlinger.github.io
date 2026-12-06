@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  lang: 'de' | 'en';
+  title: string;
+  description: string;
+}
+
+const { lang, title, description } = Astro.props;
+const site = 'https://jfuerlinger.github.io';
+const urls = { de: `${site}/`, en: `${site}/en/` };
+const other = lang === 'de' ? 'en' : 'de';
+const texts = {
+  de: { skip: 'Zum Inhalt springen', nav: 'Sprache und Darstellung', theme: 'Darstellung wechseln', switchLabel: 'English version', switchText: 'EN', locale: 'de_AT', altLocale: 'en_US' },
+  en: { skip: 'Skip to content', nav: 'Language and appearance', theme: 'Toggle appearance', switchLabel: 'Deutsche Version', switchText: 'DE', locale: 'en_US', altLocale: 'de_AT' },
+};
+const t = texts[lang];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={urls[lang]} />
+    <link rel="alternate" hreflang="de" href={urls.de} />
+    <link rel="alternate" hreflang="en" href={urls.en} />
+    <link rel="alternate" hreflang="x-default" href={urls.de} />
+    <link rel="icon" href="/favicon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={urls[lang]} />
+    <meta property="og:locale" content={t.locale} />
+    <meta property="og:locale:alternate" content={t.altLocale} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>
+      (function () {
+        try {
+          var s = localStorage.getItem('theme');
+          if (s === 'light' || s === 'dark') document.documentElement.setAttribute('data-theme', s);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skip}</a>
+    <header class="site-header">
+      <p class="site-name"><a href={urls[lang]}>Josef Fürlinger</a></p>
+      <nav class="controls" aria-label={t.nav}>
+        <a href={urls[other]} hreflang={other} lang={other} aria-label={t.switchLabel}>{t.switchText}</a>
+        <button type="button" data-theme-toggle aria-label={t.theme}>◐</button>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>© Josef Fürlinger</p>
+    </footer>
+    <script is:inline>
+      document.querySelector('[data-theme-toggle]').addEventListener('click', function () {
+        var root = document.documentElement;
+        var cur = root.getAttribute('data-theme') ||
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var next = cur === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    </script>
+  </body>
+</html>
