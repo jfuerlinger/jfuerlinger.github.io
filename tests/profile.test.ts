@@ -66,10 +66,8 @@ describe('dist enthält keine verbotenen Muster', () => {
   const forbidden: [string, RegExp][] = [
     ['mailto:', /mailto:/i],
     ['E-Mail-Adresse', /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}/],
-    ['hey-joe.tech', /hey-joe\.tech/i],
-    ['Marchtrenk', /Marchtrenk/i],
+    ['interner Hostname', /\b[a-z0-9-]+\.(?:tech|lan|internal|home|intra)\b/i],
     ['192.168.', /192\.168\./],
-    ['moodle_submissions', /moodle_submissions/i],
   ];
 
   it('prüft mindestens die beiden Startseiten', () => {

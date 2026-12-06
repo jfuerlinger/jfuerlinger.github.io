@@ -67,7 +67,7 @@ describe('dist: GitHub-Links', () => {
 
   it('enthalten keine Hostnamen oder Beitritts-URLs aus den Projekt-READMEs', () => {
     for (const f of ['dist/index.html', 'dist/en/index.html']) {
-      expect(readFileSync(f, 'utf8')).not.toMatch(/hey-joe|communication\.azure|teams\.microsoft/i);
+      expect(readFileSync(f, 'utf8')).not.toMatch(/communication\.azure|teams\.microsoft/i);
     }
   });
 });

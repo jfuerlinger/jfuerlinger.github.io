@@ -10,6 +10,8 @@ export interface Project {
   tech: string[];
   /** Optionale Projektseite, nur auf der eigenen github.io-Domain. */
   page?: string;
+  /** Optional: überschreibt die von GitHub erkannte Hauptsprache (z. B. wenn HTML-Assets die Statistik verfälschen). */
+  language?: string;
 }
 
 export interface AllowlistResult {
@@ -54,6 +56,7 @@ export function validateAllowlist(raw: unknown): AllowlistResult {
     if (entry.page !== undefined && !(isText(entry.page) && entry.page.startsWith(PAGE_PREFIX))) {
       problems.push(`page muss mit ${PAGE_PREFIX} beginnen`);
     }
+    if (entry.language !== undefined && !isText(entry.language)) problems.push('language muss Text sein');
     if (isText(entry.repo)) {
       const key = entry.repo.toLowerCase();
       if (seen.has(key)) problems.push('repo ist doppelt');
@@ -71,6 +74,7 @@ export function validateAllowlist(raw: unknown): AllowlistResult {
         summary: { de: entry.summary.de, en: entry.summary.en },
         tech: [...entry.tech],
         ...(entry.page !== undefined && { page: entry.page }),
+        ...(entry.language !== undefined && { language: entry.language }),
       });
     }
   });

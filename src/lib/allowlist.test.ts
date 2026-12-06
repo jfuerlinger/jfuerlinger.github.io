@@ -62,3 +62,15 @@ describe('validateAllowlist', () => {
     expect(validateAllowlist([{ ...valid, page: 'https://example.org/x/' }]).errors.join('\n')).toContain('page');
   });
 });
+
+describe('language-Überschreibung', () => {
+  const base = { repo: 'jfuerlinger/x', group: 'projects', order: 1, title: 'X', summary: { de: 'a', en: 'b' }, tech: ['A'] };
+  it('übernimmt eine optionale Sprache', () => {
+    const r = validateAllowlist([{ ...base, language: 'C#' }]);
+    expect(r.errors).toEqual([]);
+    expect(r.projects[0].language).toBe('C#');
+  });
+  it('lehnt eine leere Sprache ab', () => {
+    expect(validateAllowlist([{ ...base, language: ' ' }]).errors).not.toEqual([]);
+  });
+});

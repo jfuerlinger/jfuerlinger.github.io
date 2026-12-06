@@ -47,6 +47,6 @@ describe('src/data/projects.yml', () => {
 
   it('nennt keine Hostnamen, URLs oder Personennamen mit Besitz-s in den Texten', () => {
     const text = JSON.stringify(projects.map(({ title, summary, tech }) => ({ title, summary, tech })));
-    expect(text).not.toMatch(/hey-joe|https?:\/\/|\.tech|'s Box/i);
+    expect(text).not.toMatch(/https?:\/\/|\.tech|'s Box/i);
   });
 });

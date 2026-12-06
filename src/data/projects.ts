@@ -26,6 +26,6 @@ export function loadProjects(): ProjectWithMeta[] {
     .map((p) => {
       const m = meta.repos[p.repo];
       if (!m) throw new Error(`Keine Metadaten für ${p.repo} in meta.json. Bitte \`npm run meta\` ausführen.`);
-      return { ...p, meta: m };
+      return { ...p, meta: p.language ? { ...m, language: p.language } : m };
     });
 }
