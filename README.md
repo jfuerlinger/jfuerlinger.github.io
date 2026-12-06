@@ -1,34 +1,56 @@
-# My personal blog
+# jfuerlinger.github.io
 
-This blog describes my (sometimes very rocky) journey on the way to implementing my Homelab. I don't have any preferences, but rather put it together part by part and draw inspiration from various sources.
+Persönliche Bewerbungs-Seite von Josef Fürlinger: Profil, Stationen, ausgewählte öffentliche Projekte und Homelab-Rezepte. Statisch mit [Astro](https://astro.build) gebaut, auf GitHub Pages veröffentlicht, zweisprachig (DE unter `/`, EN unter `/en/`).
 
-I describe the individual steps to reach my goal and also try to document the problems I encountered along the way, including the solution, as best I can. This serves as a reference for me, but also for anyone working on similar projects.
+*English: personal portfolio site (profile, career, selected public projects, homelab recipes), built statically with Astro and published on GitHub Pages. German is the default language, English lives under `/en/`. The commands below work the same for everyone.*
 
-## Recipes
+## Befehle
 
-- [Use Docker context command to control a remote docker daemon](./docker/docker-context.md)
-- [Add `non root` user on docker host and enable ssh access](./docker/add-nonroot-user.md)
-- [Use of scripted docker-compose.yml files disaster safety](./docker/docker-disaster-safety.md)
-- [SSH TCP Forwarding to access services from the remote servers network](/ssh/ssh-tcp-forwarding.md)
-- [USB over TCP](hardware/usb-over-tcp.md)
+Voraussetzung: Node.js 22 oder neuer.
 
-## Ideas for the future
+```bash
+npm ci          # Abhängigkeiten installieren
+npm run dev     # lokaler Entwicklungsserver
+npm run meta    # Sprache und Stand der Projekte von GitHub holen (schreibt src/data/meta.json)
+npm run build   # statische Seite nach dist/ bauen (läuft offline mit der vorhandenen meta.json)
+npm test        # baut die Seite und führt die Vitest-Tests gegen dist/ aus
+```
 
-- Disable sudo password for specific user (https://askubuntu.com/questions/147241/execute-sudo-without-password)
-- Share the hosts ssh key with the dev container
-  - ssh-add -l
-  - https://code.visualstudio.com/remote/advancedcontainers/sharing-git-credentials
-  
-    ```bash
-        # Make sure you're running as an Administrator
-        Set-Service ssh-agent -StartupType Automatic
-        Start-Service ssh-agent
-        Get-Service ssh-agent
-    ```
-- Use of scripted docker-compose.yml files to be able to restore the entire Docker container in the event of a disaster
-- Automate backup and restore
-- Use watchtower to auto update the docker containers
-- Use pihole as a DNS server and also as ad blocker
-- Use traefik as a reverse proxy
-- Use authentik for user authentication
-- Host a bitwarden instance
+`npm run meta` nutzt `GITHUB_TOKEN`, falls gesetzt, sonst anonyme API-Aufrufe. Der Workflow `.github/workflows/pages.yml` führt vor dem Build `npm run meta` und `npm test` aus (bei Push auf `main`, manuell und wöchentlich).
+
+## Projekt zur Allowlist hinzufügen
+
+Welche Repos auf der Seite erscheinen, steht ausschließlich in `src/data/projects.yml`. Ein Eintrag hat diese Felder:
+
+```yaml
+- repo: jfuerlinger/<name>   # nur öffentliche Repos dieses Accounts
+  group: projects            # projects | teaching
+  order: 9                   # Sortierung innerhalb der Gruppe
+  title: <name>
+  summary:
+    de: Ein bis zwei Sätze auf Deutsch.
+    en: One or two sentences in English.
+  tech: [Stichwort, Stichwort]   # mindestens ein Stichwort
+```
+
+Danach:
+
+1. `npm run meta` ausführen, damit `src/data/meta.json` Sprache und Stand des Repos enthält.
+2. `npm test` ausführen. Die Tests validieren die Allowlist (Pflichtfelder, `repo` im Format `jfuerlinger/<name>`, keine Duplikate) und prüfen die gebaute Seite.
+
+## Datenschutzregeln
+
+Das Repo ist öffentlich. Deshalb gilt:
+
+- Nur öffentliche Repos in die Allowlist aufnehmen. Private Repos und deren Namen gehören weder in Daten noch in Code, Tests oder Commit-Nachrichten.
+- Keine Secrets oder Tokens, keine E-Mail-Adressen, keine internen Hostnamen oder IP-Adressen.
+- Keine Kunden-, Schüler- oder Familiendaten.
+- Die Tests lassen den Build fehlschlagen, wenn verbotene Muster im Ausgabe-HTML auftauchen oder ein Repo-Link nicht zur Allowlist gehört.
+
+## Rezepte
+
+Die Homelab-Rezepte (Docker, SSH, Hardware) liegen als Markdown in `src/content/rezepte/` und erscheinen unter `/rezepte/`. Für sie gelten dieselben Datenschutzregeln: keine echten Hostnamen, Adressen oder Zugangsdaten, nur Platzhalter.
+
+## Lizenz
+
+Siehe [LICENSE](./LICENSE).
